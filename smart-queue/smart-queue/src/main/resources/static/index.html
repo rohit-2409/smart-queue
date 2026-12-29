@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Smart Queue — Customer Dashboard</title>
+	<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+	<header class="site-header">
+		<div class="header-inner">
+			<a href="index.html" class="brand">
+				<span class="brand-mark" aria-hidden="true">SQ</span>
+				<span class="brand-text">Smart Queue</span>
+			</a>
+			<nav class="site-nav" aria-label="Main navigation">
+				<a href="index.html" class="nav-link active" aria-current="page">Customer</a>
+				<a href="admin.html" class="nav-link">Admin</a>
+				<a href="counter.html" class="nav-link">Counter</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container">
+		<section class="page-intro">
+			<h1>Customer Dashboard</h1>
+			<p class="subtitle">Join the queue to receive a queue ID, or check the current status of your existing ticket.</p>
+		</section>
+
+		<div id="global-banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+		<div class="grid-two">
+			<section class="card" aria-labelledby="register-heading">
+				<h2 id="register-heading">Join the Queue</h2>
+				<p class="card-description">Enter your name and the service you need. Your ticket starts with status <strong>WAITING</strong>.</p>
+
+				<form id="register-form" novalidate>
+					<div class="form-group">
+						<label for="customer-name">Customer Name</label>
+						<input
+							type="text"
+							id="customer-name"
+							name="customerName"
+							placeholder="e.g., Rahul Sharma"
+							autocomplete="name"
+							required>
+					</div>
+
+					<div class="form-group">
+						<label for="service-name">Service Name</label>
+						<input
+							type="text"
+							id="service-name"
+							name="serviceName"
+							placeholder="e.g., Account Opening"
+							required>
+					</div>
+
+					<div class="form-actions">
+						<button type="submit" id="register-btn" class="btn btn-primary">Get Queue Ticket</button>
+					</div>
+				</form>
+
+				<div id="register-banner" class="banner hidden" role="alert" aria-live="polite"></div>
+
+				<div id="registered-ticket" class="ticket-panel hidden" aria-live="polite">
+					<div class="ticket-header">
+						<span class="ticket-label">Your Queue ID</span>
+						<span id="reg-status-slot"></span>
+					</div>
+					<div id="reg-id" class="ticket-id">—</div>
+					<dl class="detail-list">
+						<div class="detail-row">
+							<dt>Customer</dt>
+							<dd id="reg-name">—</dd>
+						</div>
+						<div class="detail-row">
+							<dt>Service</dt>
+							<dd id="reg-service">—</dd>
+						</div>
+						<div class="detail-row">
+							<dt>Counter</dt>
+							<dd id="reg-counter">Not assigned yet</dd>
+						</div>
+						<div class="detail-row">
+							<dt>Created</dt>
+							<dd id="reg-created">—</dd>
+						</div>
+						<div class="detail-row hidden" id="reg-position-row">
+							<dt>Est. Position</dt>
+							<dd id="reg-position">—</dd>
+						</div>
+					</dl>
+				</div>
+			</section>
+
+			<section class="card" aria-labelledby="lookup-heading">
+				<h2 id="lookup-heading">Check Ticket Status</h2>
+				<p class="card-description">Enter your queue ID to view your latest status and assigned counter.</p>
+
+				<form id="lookup-form" novalidate>
+					<div class="form-group">
+						<label for="ticket-id">Queue ID</label>
+						<input
+							type="number"
+							id="ticket-id"
+							name="ticketId"
+							min="1"
+							step="1"
+							inputmode="numeric"
+							placeholder="Enter your queue ID"
+							required>
+					</div>
+
+					<div class="form-actions">
+						<button type="submit" id="lookup-btn" class="btn btn-primary">Check Status</button>
+						<button type="button" id="refresh-ticket-btn" class="btn btn-secondary hidden">Refresh</button>
+					</div>
+				</form>
+
+				<div id="lookup-banner" class="banner hidden" role="alert" aria-live="polite"></div>
+
+				<div id="lookup-result" class="ticket-panel hidden" aria-live="polite">
+					<div class="ticket-header">
+						<span class="ticket-label">Ticket Details</span>
+						<span id="lookup-status-slot"></span>
+					</div>
+					<div id="lookup-id" class="ticket-id">—</div>
+					<dl class="detail-list">
+						<div class="detail-row">
+							<dt>Customer</dt>
+							<dd id="lookup-name">—</dd>
+						</div>
+						<div class="detail-row">
+							<dt>Service</dt>
+							<dd id="lookup-service">—</dd>
+						</div>
+						<div class="detail-row">
+							<dt>Counter</dt>
+							<dd id="lookup-counter">Not assigned yet</dd>
+						</div>
+						<div class="detail-row">
+							<dt>Created</dt>
+							<dd id="lookup-created">—</dd>
+						</div>
+						<div class="detail-row hidden" id="lookup-position-row">
+							<dt>Est. Position</dt>
+							<dd id="lookup-position">—</dd>
+						</div>
+					</dl>
+					<p id="lookup-note" class="hint-text hidden"></p>
+				</div>
+			</section>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container">
+			<p>Smart Queue Management System</p>
+		</div>
+	</footer>
+
+	<script src="js/api.js"></script>
+	<script src="js/customer.js"></script>
+</body>
+</html>

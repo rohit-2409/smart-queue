@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Smart Queue — Counter Dashboard</title>
+	<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+	<header class="site-header">
+		<div class="header-inner">
+			<a href="index.html" class="brand">
+				<span class="brand-mark" aria-hidden="true">SQ</span>
+				<span class="brand-text">Smart Queue</span>
+			</a>
+			<nav class="site-nav" aria-label="Main navigation">
+				<a href="index.html" class="nav-link">Customer</a>
+				<a href="admin.html" class="nav-link">Admin</a>
+				<a href="counter.html" class="nav-link active" aria-current="page">Counter</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container">
+		<section class="page-intro page-intro-row">
+			<div>
+				<h1>Counter Dashboard</h1>
+				<p class="subtitle">Select a counter number to view the active customer, call the next waiting customer, or complete service.</p>
+			</div>
+			<button type="button" id="refresh-summary-btn" class="btn btn-secondary">Refresh Counts</button>
+		</section>
+
+		<section class="stats-grid stats-grid-compact" aria-label="Queue summary">
+			<article class="stat-card stat-waiting">
+				<span class="stat-label">Waiting</span>
+				<span id="counter-stat-waiting" class="stat-value">—</span>
+			</article>
+			<article class="stat-card stat-serving">
+				<span class="stat-label">Serving</span>
+				<span id="counter-stat-serving" class="stat-value">—</span>
+			</article>
+			<article class="stat-card stat-served">
+				<span class="stat-label">Served</span>
+				<span id="counter-stat-served" class="stat-value">—</span>
+			</article>
+		</section>
+
+		<div class="grid-two">
+			<section class="card" aria-labelledby="controls-heading">
+				<h2 id="controls-heading">Counter Controls</h2>
+				<p class="card-description">Enter a positive counter number, then run an action below.</p>
+
+				<div class="form-group">
+					<label for="counter-number">Counter Number</label>
+					<input
+						type="number"
+						id="counter-number"
+						min="1"
+						step="1"
+						inputmode="numeric"
+						placeholder="e.g., 1"
+						required>
+				</div>
+
+				<div class="button-stack">
+					<button type="button" id="check-counter-btn" class="btn btn-secondary">Check Currently Serving</button>
+					<button type="button" id="call-next-btn" class="btn btn-primary">Call Next Customer</button>
+					<button type="button" id="complete-btn" class="btn btn-success">Complete Current Customer</button>
+				</div>
+
+				<div id="counter-banner" class="banner hidden" role="alert" aria-live="polite"></div>
+			</section>
+
+			<section class="card" aria-labelledby="current-heading">
+				<h2 id="current-heading">Currently Serving</h2>
+				<div id="counter-empty" class="empty-state">
+					<p>Enter a counter number and select <strong>Check Currently Serving</strong> or <strong>Call Next Customer</strong>.</p>
+				</div>
+
+				<div id="counter-ticket" class="ticket-panel hidden" aria-live="polite">
+					<div class="ticket-header">
+						<span id="counter-ticket-label" class="ticket-label">Counter —</span>
+						<span id="counter-status-slot"></span>
+					</div>
+					<div id="counter-id" class="ticket-id">—</div>
+					<dl class="detail-list">
+						<div class="detail-row">
+							<dt>Customer</dt>
+							<dd id="counter-customer">—</dd>
+						</div>
+						<div class="detail-row">
+							<dt>Service</dt>
+							<dd id="counter-service">—</dd>
+						</div>
+						<div class="detail-row">
+							<dt>Counter</dt>
+							<dd id="counter-assigned">—</dd>
+						</div>
+						<div class="detail-row">
+							<dt>Created</dt>
+							<dd id="counter-created">—</dd>
+						</div>
+					</dl>
+				</div>
+			</section>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container">
+			<p>Smart Queue Management System</p>
+		</div>
+	</footer>
+
+	<script src="js/api.js"></script>
+	<script src="js/counter.js"></script>
+</body>
+</html>

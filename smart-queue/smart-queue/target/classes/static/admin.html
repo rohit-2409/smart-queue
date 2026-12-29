@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Smart Queue — Admin Dashboard</title>
+	<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+	<header class="site-header">
+		<div class="header-inner">
+			<a href="index.html" class="brand">
+				<span class="brand-mark" aria-hidden="true">SQ</span>
+				<span class="brand-text">Smart Queue</span>
+			</a>
+			<nav class="site-nav" aria-label="Main navigation">
+				<a href="index.html" class="nav-link">Customer</a>
+				<a href="admin.html" class="nav-link active" aria-current="page">Admin</a>
+				<a href="counter.html" class="nav-link">Counter</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container">
+		<section class="page-intro page-intro-row">
+			<div>
+				<h1>Admin Dashboard</h1>
+				<p class="subtitle">Monitor queue statistics, search and filter entries, manage valid status transitions, and remove tickets.</p>
+			</div>
+			<button type="button" id="refresh-all-btn" class="btn btn-secondary">Refresh Data</button>
+		</section>
+
+		<div id="admin-banner" class="banner hidden" role="alert" aria-live="polite"></div>
+
+		<section class="stats-grid" aria-label="Queue statistics">
+			<article class="stat-card">
+				<span class="stat-label">Total</span>
+				<span id="stat-total" class="stat-value">—</span>
+			</article>
+			<article class="stat-card stat-waiting">
+				<span class="stat-label">Waiting</span>
+				<span id="stat-waiting" class="stat-value">—</span>
+			</article>
+			<article class="stat-card stat-serving">
+				<span class="stat-label">Serving</span>
+				<span id="stat-serving" class="stat-value">—</span>
+			</article>
+			<article class="stat-card stat-served">
+				<span class="stat-label">Served</span>
+				<span id="stat-served" class="stat-value">—</span>
+			</article>
+		</section>
+
+		<section class="card" aria-labelledby="entries-heading">
+			<div class="card-header-row">
+				<h2 id="entries-heading">Queue Entries</h2>
+				<div class="quick-filters" role="group" aria-label="Quick status filters">
+					<button type="button" class="btn btn-chip active" data-quick-status="">All</button>
+					<button type="button" class="btn btn-chip" data-quick-status="WAITING">Waiting</button>
+					<button type="button" class="btn btn-chip" data-quick-status="SERVING">Serving</button>
+					<button type="button" class="btn btn-chip" data-quick-status="SERVED">Served</button>
+				</div>
+			</div>
+
+			<form id="search-form" class="filter-grid" novalidate>
+				<div class="form-group">
+					<label for="filter-customer">Customer Name</label>
+					<input type="text" id="filter-customer" placeholder="Partial match">
+				</div>
+
+				<div class="form-group">
+					<label for="filter-status">Status</label>
+					<select id="filter-status">
+						<option value="">All statuses</option>
+						<option value="WAITING">WAITING</option>
+						<option value="SERVING">SERVING</option>
+						<option value="SERVED">SERVED</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="filter-service">Service Name</label>
+					<input type="text" id="filter-service" placeholder="Exact match">
+				</div>
+
+				<div class="form-group">
+					<label for="filter-sort">Sort By</label>
+					<select id="filter-sort">
+						<option value="createdAt">Created Time</option>
+						<option value="id">ID</option>
+						<option value="customerName">Customer Name</option>
+						<option value="serviceName">Service Name</option>
+						<option value="status">Status</option>
+						<option value="counterNumber">Counter Number</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="filter-direction">Direction</label>
+					<select id="filter-direction">
+						<option value="desc">Descending</option>
+						<option value="asc">Ascending</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="filter-size">Page Size</label>
+					<select id="filter-size">
+						<option value="5">5</option>
+						<option value="10" selected>10</option>
+						<option value="20">20</option>
+						<option value="50">50</option>
+						<option value="100">100</option>
+					</select>
+				</div>
+
+				<div class="filter-actions">
+					<button type="submit" id="search-btn" class="btn btn-primary">Apply Filters</button>
+					<button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+					<button type="button" id="show-all-btn" class="btn btn-secondary">Load Unpaged All</button>
+				</div>
+			</form>
+
+			<p class="hint-text">
+				Transition rules: <strong>WAITING → SERVING</strong> requires an available positive counter number;
+				<strong>SERVING → WAITING</strong> clears the counter;
+				<strong>SERVING → SERVED</strong> keeps the counter as history.
+				Disallowed transitions (such as WAITING → SERVED, SERVING reassignment, or changing SERVED entries) are disabled here and rejected by the backend with HTTP 409.
+			</p>
+
+			<div class="table-wrapper">
+				<table class="data-table">
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Customer</th>
+							<th>Service</th>
+							<th>Status</th>
+							<th>Counter</th>
+							<th>Created</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody id="entries-tbody">
+						<tr>
+							<td colspan="7" class="empty-cell">Loading queue entries...</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div id="pagination-bar" class="pagination-bar">
+				<span id="pagination-info" class="pagination-info">—</span>
+				<div class="pagination-controls">
+					<button type="button" id="prev-page-btn" class="btn btn-secondary" disabled>Previous</button>
+					<button type="button" id="next-page-btn" class="btn btn-secondary" disabled>Next</button>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container">
+			<p>Smart Queue Management System</p>
+		</div>
+	</footer>
+
+	<script src="js/api.js"></script>
+	<script src="js/admin.js"></script>
+</body>
+</html>
